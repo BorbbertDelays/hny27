@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Open Me! ✨ Happy New Year</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Comic Neue (mobile Comic Sans fallback) & Great Vibes (signature only) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        /* Apply Comic Sans globally (with Comic Neue fallback for iOS/mobile, no generic 'cursive') */
+        *, *::before, *::after {
+            font-family: 'Comic Sans MS', 'Comic Sans', 'Comic Neue', sans-serif;
+            box-sizing: border-box;
+        }
+
+        /* Keep the original cursive script font specifically for the signature */
+        .signature-font {
+            font-family: 'Great Vibes', cursive !important;
+        }
+
+        /* Rich Purple & White Gradient Background */
+        body {
+            background: radial-gradient(circle at 20% 20%, #581c87 0%, #3b0764 45%, #190736 100%);
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            color: #ffffff;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Floating Hearts & Sparkles Animation */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% { opacity: 0.7; }
+            85% { opacity: 0.7; }
+            100% {
+                transform: translateY(-15vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        .floating-item {
+            position: fixed;
+            bottom: -10vh;
+            pointer-events: none;
+            user-select: none;
+            animation: floatUp linear infinite;
+            z-index: 1;
+            filter: drop-shadow(0 0 8px rgba(216, 180, 254, 0.5));
+        }
+
+        /* Soft Idle Float for the Envelope */
+        @keyframes envelopeFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .envelope-float {
+            animation: envelopeFloat 4s ease-in-out infinite;
+        }
+
+        /* Soft Glow for the "Open Me!" Wax Seal */
+        @keyframes softGlow {
+            0%, 100% {
+                box-shadow: 0 0 18px rgba(255, 255, 255, 0.75), 0 0 35px rgba(192, 132, 252, 0.65);
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                box-shadow: 0 0 28px rgba(255, 255, 255, 0.95), 0 0 55px rgba(192, 132, 252, 0.9);
+                transform: translate(-50%, -50%) scale(1.06);
+            }
+        }
+
+        /* 3D Envelope Styling - Fluid Mobile-Friendly Scaling */
+        .envelope-scene {
+            perspective: 1200px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: min(90vw, 420px);
+            aspect-ratio: 420 / 275;
+            height: auto;
+            cursor: pointer;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+        }
+
+        .envelope-body {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #9333ea 0%, #6b21a8 60%, #4c1d95 100%);
+            border-radius: 16px;
+            box-shadow:
+                0 25px 50px -12px rgba(0, 0, 0, 0.65),
+                0 0 40px rgba(168, 85, 247, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            overflow: visible;
+        }
+
+        /* Inside Pocket of the Envelope */
+        .envelope-back-inside {
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            background: linear-gradient(180deg, #3b0764 0%, #581c87 100%);
+            z-index: 0;
+        }
+
+        /* Sliding Preview Letter inside the Envelope */
+        .envelope-preview-letter {
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            top: 8%;
+            bottom: 8%;
+            background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
+            border-radius: 12px;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Front Triangular Folds */
+        .envelope-front-left {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, #a855f7 0%, #7e22ce 60%);
+            clip-path: polygon(0 0, 52% 52%, 0 100%);
+            border-radius: 16px;
+            z-index: 2;
+        }
+
+        .envelope-front-right {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(235deg, #a855f7 0%, #7e22ce 60%);
+            clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+            border-radius: 16px;
+            z-index: 2;
+        }
+
+        .envelope-front-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #9333ea 0%, #6b21a8 100%);
+            clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+            border-radius: 16px;
+            z-index: 3;
+            filter: drop-shadow(0 -2px 6px rgba(0, 0, 0, 0.18));
+        }
+
+        /* Animated Top Flap */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(180deg, #c084fc 0%, #9333ea 55%, #7e22ce 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.3s;
+            z-index: 4;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
+        }
+
+        /* Wax Seal Button - Touch-Friendly (44px+ tall) */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            background: linear-gradient(135deg, #ffffff 0%, #f3e8ff 50%, #e9d5ff 100%);
+            color: #4c1d95;
+            border: 2px solid #ffffff;
+            border-radius: 9999px;
+            min-height: 44px;
+            padding: 0.65rem 1.45rem;
+            font-size: clamp(0.9rem, 3.5vw, 1.05rem);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            animation: softGlow 2.8s ease-in-out infinite;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Envelope Open State Transitions */
+        .envelope-wrapper.is-opening .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.is-opening .wax-seal {
+            opacity: 0;
+            pointer-events: none;
+            animation: none;
+            transform: translate(-50%, -50%) scale(0.7);
+        }
+
+        .envelope-wrapper.is-opening .envelope-preview-letter {
+            transform: translateY(-62%);
+            transition-delay: 0.45s;
+        }
+
+        /* Letter Glassmorphism Card */
+        .letter-card {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1.5px solid rgba(255, 255, 255, 0.94);
+            box-shadow:
+                0 25px 60px -15px rgba(19, 4, 41, 0.78),
+                0 0 42px rgba(192, 132, 252, 0.4);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            width: 100%;
+            max-height: 86vh;
+            max-height: 86dvh;
+        }
+
+        /* 27-Image Heart-Shaped Collage Background Grid (7 columns × 6 rows) */
+        .heart-collage-wrapper {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.65rem;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart-collage-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            grid-template-rows: repeat(6, minmax(0, 1fr));
+            gap: clamp(3px, 1vw, 7px);
+            width: 100%;
+            max-width: min(100%, 580px);
+            aspect-ratio: 7 / 6;
+            /* High visibility so both placeholders and photos shine through clearly */
+            opacity: 0.85;
+        }
+
+        .heart-tile {
+            position: relative;
+            border-radius: clamp(5px, 1.5vw, 10px);
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.92) 0%, rgba(126, 34, 206, 0.82) 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 8px rgba(76, 29, 149, 0.28);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .heart-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .heart-tile-empty {
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Lighter frosted-white readability overlay so the heart collage pops behind the text */
+        .letter-readability-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.38) 0%,
+                rgba(250, 245, 255, 0.44) 50%,
+                rgba(255, 255, 255, 0.38) 100%
+            );
+            backdrop-filter: blur(1px);
+            -webkit-backdrop-filter: blur(1px);
+            pointer-events: none;
+        }
+
+        /* Crisp white text halo keeps every word effortless to read over vivid collage photos */
+        .letter-text-readable {
+            text-shadow:
+                0 1px 6px rgba(255, 255, 255, 0.98),
+                0 0 12px rgba(255, 255, 255, 0.92),
+                0 0 2px rgba(255, 255, 255, 1);
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        /* Single clean scrollbar with transparent track background */
+        .letter-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(147, 51, 234, 0.5) transparent;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .letter-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .letter-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .letter-scroll::-webkit-scrollbar-thumb {
+            background: rgba(147, 51, 234, 0.5);
+            border-radius: 9999px;
+        }
+
+        /* Mobile-specific refinements */
+        @media (max-width: 640px) {
+            .letter-card {
+                padding: 1.15rem;
+                border-radius: 1.5rem;
+            }
+            .heart-collage-wrapper {
+                padding: 0.4rem;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col items-center justify-center min-h-screen p-3 sm:p-6 relative selection:bg-purple-200 selection:text-purple-900">
+
+    <!-- Background Layer: HTML5 Fireworks Canvas (Strictly Behind Content) -->
+    <canvas id="fireworksCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Background Layer: Ambient Floating Hearts, Stars & Sparkles -->
+    <div id="ambientContainer" class="fixed inset-0 overflow-hidden pointer-events-none z-[1]" aria-hidden="true"></div>
+
+    <!-- Main Interactive Stage -->
+    <main class="relative z-10 w-full flex flex-col items-center justify-center">
+
+        <!-- CLOSED STATE: Animated Envelope -->
+        <section id="envelopeStage" class="envelope-scene">
+            <div id="envelopeWrapper" class="envelope-wrapper envelope-float" role="button" tabindex="0" aria-label="Open your New Year letter">
+                <div class="envelope-body">
+                    <div class="envelope-back-inside"></div>
+
+                    <!-- Sliding inner card preview -->
+                    <div class="envelope-preview-letter">
+                        <span class="text-purple-500 text-xl sm:text-2xl mb-1">💜</span>
+                        <p class="text-purple-900 font-bold text-base sm:text-xl">For You, Lovey</p>
+                        <p class="text-purple-600 text-xs mt-1">✨ Happy New Year ✨</p>
+                    </div>
+
+                    <!-- Triangular envelope folds -->
+                    <div class="envelope-front-left"></div>
+                    <div class="envelope-front-right"></div>
+                    <div class="envelope-front-bottom"></div>
+
+                    <!-- Top flap -->
+                    <div class="envelope-flap"></div>
+
+                    <!-- Center Wax Seal / Open Button -->
+                    <button id="openSealBtn" type="button" class="wax-seal focus:outline-none focus:ring-4 focus:ring-purple-300">
+                        Open Me! ✨
+                    </button>
+                </div>
+            </div>
+            <p class="mt-6 text-purple-100/90 text-xs sm:text-sm tracking-wide animate-pulse text-center px-4">
+                Tap the letter open it! 💜
+            </p>
+        </section>
+
+        <!-- OPEN STATE: Readable Letter Card -->
+        <section id="letterStage" class="hidden opacity-0 translate-y-8 scale-95 transition-all duration-700 ease-out" style="width: min(94vw, 680px);" aria-live="polite">
+            <article class="letter-card rounded-3xl p-5 sm:p-10 md:p-12 text-purple-950 flex flex-col">
+
+                <!-- Background Layer inside Letter Card: 27-Image Heart-Shaped Collage -->
+                <div class="heart-collage-wrapper" aria-hidden="true">
+                    <div id="heartCollageGrid" class="heart-collage-grid"></div>
+                </div>
+
+                <!-- Lighter Frosted-White Overlay for Crisp Readability -->
+                <div class="letter-readability-overlay" aria-hidden="true"></div>
+
+                <!-- Single Scrollable Letter Content -->
+                <div id="letterContent" class="relative z-10 letter-scroll overflow-y-auto pr-2 sm:pr-3 space-y-4 leading-relaxed text-slate-950 font-normal" style="font-size: clamp(0.9rem, 3.2vw, 1.05rem);">
+                    <p class="italic text-purple-950 font-semibold letter-text-readable" style="font-size: clamp(1rem, 3.6vw, 1.15rem);">
+                        HAAAPPPYYYY NEWWWW YEAAARRRR LOOOOOVVVVEEEEEEYYYYYY!!!!! 🥳🥳🥳🎉🎉🎉🤭🤭🤭🥰🥰🥰❤️❤️❤️❤️
+                    </p>
+
+                    <p class="letter-text-readable">
+                        GOSHHHHHH OUR SECOND NEW YEAR TOGETHERRRR??? EEEEEEEE I COULDN’T BE HAPPIERRRR!!! 🥰🥰🥰🥰
+                    </p>
+
+                    <p class="letter-text-readable">
+                        For realsieess, thank you soooososososooooo muchhh for this year loveyyy!! This year was a crazy one to say the least 😅 But hey, at least I got to end it with you being here with me despite all of it 🥹❤️ You’re the genuine love of my life and I couldn’t be more happier to end the year and begin a new one knowing you’re mine. From when we first met all the way until now, we’ve done soooooo much together and I will forever cherish you and the memories and all the good and bad moments we had together and the new ones we’ll make moving forward. Thank you for being with me, spending your very precious time with me, for making me smile, laugh, talking to me and telling things no one else knows, sharing to me your everyday life, and for making me the happiest man ever 🥹🥹❤️❤️ I will always love you and be there for you and cheer you on forever and everrr aaannddd evewww aaannddd evewwwss no matter what I’m doing, how far I am, or what others have to say. You’re always gonna be my everything and I cannot wait to make 2027 another great year with you my loveee!!! 🥹😘❤️
+                    </p>
+
+                    <p class="font-medium text-purple-950 letter-text-readable">
+                        Happy New Year myyy beautifulllessttt loovveeeyyy!!! 🥳🎉🤭🤭❤️❤️
+                    </p>
+
+                    <div class="pt-4 text-right">
+                        <p class="text-purple-950 text-sm italic letter-text-readable">With allllll of the love in this world,</p>
+                        <p class="signature-font text-purple-900 mt-1 letter-text-readable" style="font-size: clamp(1.9rem, 6.5vw, 2.55rem);">Gian (and stitchy 🤭) 😁❤️</p>
+                    </div>
+                </div>
+
+                <!-- Letter Footer Actions -->
+                <footer class="relative z-10 mt-5 pt-4 border-t border-purple-300/80 flex items-center justify-between gap-3 shrink-0">
+                    <span class="text-xs sm:text-sm text-purple-950 font-semibold flex items-center gap-1.5 letter-text-readable">
+                        <span aria-hidden="true">💜</span>
+                        <span>Happy 2027, Lovey!</span>
+                    </span>
+                    <button id="closeBtn" type="button" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-purple-100/95 hover:bg-purple-200 active:scale-95 text-purple-950 text-xs sm:text-sm font-medium transition-all duration-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>Close / Replay</span>
+                    </button>
+                </footer>
+            </article>
+        </section>
+
+    </main>
+
+    <script>
+        /* =====================================================================
+           1. 27-IMAGE HEART-SHAPED COLLAGE
+           Replace the empty strings below with your 27 photo URLs or file paths
+           (e.g., "photo1.jpg", "images/pic2.png", or "https://...").
+        ===================================================================== */
+        const collageImages = [
+            "images/image1.jpg", "images/image2.jpg", "images/image3.jpg", "images/image4.jpg",
+            "images/image5.jpg", "images/image6.jpg", "images/image7.jpg", "images/image8.jpg",
+            "images/image9.jpg", "images/image10.jpg", "images/image11.jpg", "images/image12.jpg",
+            "images/image13.jpg", "images/image14.jpg", "images/image15.jpg", "images/image16.jpg",
+            "images/image17.jpg", "images/image18.jpg", "images/image19.jpg", "images/image20.jpg",
+            "images/image21.jpg", "images/image22.jpg", "images/image23.jpg", "images/image24.jpg",
+            "images/image25.jpg", "images/image26.jpg", "images/image27.jpg",
+        ];
+
+        // Symmetrical 7×6 heart grid pattern (exact total of 27 ones)
+        const heartPattern = [
+            [0, 1, 1, 0, 1, 1, 0], // 4
+            [1, 1, 1, 1, 1, 1, 1], // 7
+            [1, 1, 1, 1, 1, 1, 1], // 7
+            [0, 1, 1, 1, 1, 1, 0], // 5
+            [0, 0, 1, 1, 1, 0, 0], // 3
+            [0, 0, 0, 1, 0, 0, 0]  // 1  (Total = 27)
+        ];
+
+        function buildHeartCollage() {
+            const grid = document.getElementById('heartCollageGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            let imageIndex = 0;
+
+            heartPattern.forEach(row => {
+                row.forEach(cell => {
+                    const tile = document.createElement('div');
+                    if (cell === 1) {
+                        tile.className = 'heart-tile';
+                        const imgSrc = (collageImages[imageIndex] || '').trim();
+                        const photoNum = imageIndex + 1;
+
+                        if (imgSrc) {
+                            const img = document.createElement('img');
+                            img.src = imgSrc;
+                            img.alt = `Memory photo ${photoNum}`;
+                            img.loading = 'lazy';
+                            // Fallback if an image link fails to load
+                            img.onerror = function () {
+                                tile.innerHTML = `<span class="text-white/95 text-[10px] sm:text-xs font-bold">#${photoNum}</span>`;
+                            };
+                            tile.appendChild(img);
+                        } else {
+                            // High-contrast placeholder slot so the 27-photo heart stands out immediately
+                            tile.innerHTML = `<span class="text-white text-xs sm:text-sm leading-none">💜</span><span class="text-white text-[9px] sm:text-[10px] font-bold mt-0.5">${photoNum}</span>`;
+                        }
+                        imageIndex++;
+                    } else {
+                        tile.className = 'heart-tile-empty';
+                    }
+                    grid.appendChild(tile);
+                });
+            });
+        }
+
+        /* =====================================================================
+           2. AMBIENT FLOATING HEARTS, STARS & NEW YEAR SPARKLES
+        ===================================================================== */
+        function initAmbientElements() {
+            const container = document.getElementById('ambientContainer');
+            if (!container) return;
+
+            const symbols = ['💜', '🤍', '✨', '💖', '⭐', '🎉', '💫'];
+            const count = window.innerWidth < 640 ? 18 : 26;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'floating-item';
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = `${Math.random() * 100}%`;
+                el.style.fontSize = `${Math.random() * 14 + 14}px`;
+                el.style.animationDuration = `${Math.random() * 12 + 12}s`;
+                el.style.animationDelay = `${Math.random() * -18}s`;
+                el.style.opacity = `${Math.random() * 0.4 + 0.3}`;
+                container.appendChild(el);
+            }
+        }
+
+        /* =====================================================================
+           3. HTML5 CANVAS FIREWORKS (Purple, Lavender, White & Gold)
+        ===================================================================== */
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let fireworks = [];
+        let particles = [];
+        let fireworksActive = false;
+        let lastLaunchTime = 0;
+
+        const fireworkColors = [
+            '#ffffff', // pure white
+            '#e9d5ff', // soft lavender
+            '#c084fc', // bright purple
+            '#a855f7', // vibrant violet
+            '#fde047', // warm New Year gold
+            '#f5d0fe'  // pink-lavender sparkle
+        ];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Firework {
+            constructor() {
+                this.x = Math.random() * (canvas.width * 0.8) + canvas.width * 0.1;
+                this.y = canvas.height;
+                this.targetY = Math.random() * (canvas.height * 0.45) + canvas.height * 0.12;
+                this.speed = Math.random() * 3.5 + 5.5;
+                this.color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+                this.exploded = false;
+            }
+
+            update() {
+                this.y -= this.speed;
+                this.speed *= 0.985;
+                if (this.y <= this.targetY || this.speed <= 1.2) {
+                    this.explode();
+                    this.exploded = true;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+
+            explode() {
+                const particleCount = window.innerWidth < 640 ? 45 : 68;
+                for (let i = 0; i < particleCount; i++) {
+                    const angle = (Math.PI * 2 * i) / particleCount + (Math.random() - 0.5) * 0.2;
+                    const speed = Math.random() * 4.5 + 1.5;
+                    particles.push(new Particle(this.x, this.y, angle, speed, this.color));
+                }
+            }
+        }
+
+        class Particle {
+            constructor(x, y, angle, speed, color) {
+                this.x = x;
+                this.y = y;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.color = color;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.008;
+                this.gravity = 0.045;
+                this.size = Math.random() * 2.2 + 1.2;
+            }
+
+            update() {
+                this.vx *= 0.98;
+                this.vy *= 0.98;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(this.alpha, 0);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function animateFireworks(timestamp) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (fireworksActive && timestamp - lastLaunchTime > (window.innerWidth < 640 ? 1100 : 820)) {
+                fireworks.push(new Firework());
+                lastLaunchTime = timestamp;
+            }
+
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                fireworks[i].update();
+                fireworks[i].draw();
+                if (fireworks[i].exploded) {
+                    fireworks.splice(i, 1);
+                }
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateFireworks);
+        }
+
+        /* =====================================================================
+           4. ENVELOPE OPEN / CLOSE INTERACTION
+        ===================================================================== */
+        const envelopeStage = document.getElementById('envelopeStage');
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const openSealBtn = document.getElementById('openSealBtn');
+        const letterStage = document.getElementById('letterStage');
+        const closeBtn = document.getElementById('closeBtn');
+        const letterContent = document.getElementById('letterContent');
+        let isOpening = false;
+
+        function openLetter() {
+            if (isOpening) return;
+            isOpening = true;
+
+            envelopeWrapper.classList.remove('envelope-float');
+            envelopeWrapper.classList.add('is-opening');
+
+            // Launch fireworks right away as the envelope opens
+            fireworksActive = true;
+            fireworks.push(new Firework());
+
+            setTimeout(() => {
+                envelopeStage.style.opacity = '0';
+                envelopeStage.style.transform = 'scale(0.92) translateY(20px)';
+                envelopeStage.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            }, 950);
+
+            setTimeout(() => {
+                envelopeStage.classList.add('hidden');
+                letterStage.classList.remove('hidden');
+
+                // Scroll letter back to top on open
+                if (letterContent) letterContent.scrollTop = 0;
+
+                // Trigger smooth entrance transition
+                requestAnimationFrame(() => {
+                    letterStage.classList.remove('opacity-0', 'translate-y-8', 'scale-95');
+                    letterStage.classList.add('opacity-100', 'translate-y-0', 'scale-100');
+                });
+            }, 1350);
+        }
+
+        function closeLetter() {
+            fireworksActive = false;
+            letterStage.classList.remove('opacity-100', 'translate-y-0', 'scale-100');
+            letterStage.classList.add('opacity-0', 'translate-y-8', 'scale-95');
+
+            setTimeout(() => {
+                letterStage.classList.add('hidden');
+                envelopeWrapper.classList.remove('is-opening');
+                envelopeWrapper.classList.add('envelope-float');
+                envelopeStage.classList.remove('hidden');
+                envelopeStage.style.opacity = '1';
+                envelopeStage.style.transform = 'scale(1) translateY(0)';
+                isOpening = false;
+            }, 600);
+        }
+
+        openSealBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openLetter();
+        });
+
+        envelopeWrapper.addEventListener('click', openLetter);
+        envelopeWrapper.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openLetter();
+            }
+        });
+
+        closeBtn.addEventListener('click', closeLetter);
+
+        // Initialize on window load
+        window.onload = function () {
+            buildHeartCollage();
+            initAmbientElements();
+            requestAnimationFrame(animateFireworks);
+        };
+    </script>
+</body>
+</html>
